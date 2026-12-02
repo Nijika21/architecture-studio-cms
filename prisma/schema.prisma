@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  typology     String
+  year         Int
+  location     String
+  floorAreaSqm Int?
+  footprintSvg String
+  published    Boolean  @default(false)
+  sortOrder    Int      @default(0)
+  updatedAt    DateTime @updatedAt
+}
+
+model TeamMember {
+  id        String @id @default(cuid())
+  name      String
+  role      String
+  sortOrder Int    @default(0)
+}
